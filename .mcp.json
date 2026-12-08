@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "cutfile-preflight": {
+      "url": "https://cutfile-preflight.vercel.app/mcp"
+    }
+  }
+}

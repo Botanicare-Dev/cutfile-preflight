@@ -1,0 +1,6 @@
+node_modules/
+registry/
+.vercel/
+*.pem
+*.hex
+.env*

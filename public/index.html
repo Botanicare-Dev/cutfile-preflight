@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CutFile Preflight: free MCP server that checks SVG cut files for Cricut and Etsy</title>
+<meta name="description" content="Free remote MCP server for Claude, ChatGPT and Cursor that checks SVG cut files against Cricut Design Space upload rules and ZIP packages against Etsy digital download rules. No account, no API key.">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}
+h1{font-size:1.7rem;margin-bottom:.2rem}h2{font-size:1.2rem;margin-top:2rem}
+code,pre{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:#f3f3f5;border-radius:6px}
+code{padding:.1rem .35rem}pre{padding:.8rem;overflow:auto}
+.url{font-size:1.05rem}small{color:#666}li{margin:.25rem 0}
+</style></head><body>
+<h1>CutFile Preflight</h1>
+<p>A free MCP server that checks SVG cut files and Etsy digital download packages before you upload or sell them. Ask Claude, ChatGPT or Cursor to "check this SVG for Cricut" and hand it a link.</p>
+<p class="url">MCP URL: <code>https://cutfile-preflight.vercel.app/mcp</code><br><small>Streamable HTTP. No account, no API key, read-only.</small></p>
+
+<h2>What it checks</h2>
+<ul>
+<li><strong>check_cut_file</strong>: an SVG against Cricut Design Space's published upload rules (more than 5,000 paths gives "File Too Large"; no live text, clipping paths, gradient or pattern fills, embedded or linked images). It also flags open paths, outline-only shapes, tiny specks, hidden shapes and a missing viewBox, and notes that Silhouette Studio's free edition can't open SVG.</li>
+<li><strong>check_digital_package</strong>: a ZIP for an Etsy digital listing. It lists the ZIP's contents without extracting, then checks Etsy's rules: up to 5 files, 20MB each, supported types (SVG has to be zipped) and names up to 70 characters. It also catches password-protected files, odd compression, __MACOSX clutter and nested ZIPs, and can optionally run the SVG checks on files inside.</li>
+<li><strong>get_cut_specs</strong>: every rule above, with its source link and the date it was last checked.</li>
+</ul>
+<p>Give it a public link (Google Drive and Dropbox share links work when shared publicly), or paste the SVG markup. Limits: SVG up to 15 MB, ZIP up to 60 MB by link, about 3 MB pasted.</p>
+
+<h2>Connect it</h2>
+<p><strong>Claude</strong> (claude.ai or the app): Settings → Connectors → Add custom connector → paste the MCP URL.</p>
+<p><strong>Claude Code</strong>:</p>
+<pre>claude mcp add --transport http cutfile-preflight https://cutfile-preflight.vercel.app/mcp</pre>
+<p><strong>Cursor</strong>: add to <code>~/.cursor/mcp.json</code> (or the project's <code>.cursor/mcp.json</code>):</p>
+<pre>{
+  "mcpServers": {
+    "cutfile-preflight": { "url": "https://cutfile-preflight.vercel.app/mcp" }
+  }
+}</pre>
+<p><strong>ChatGPT</strong>: Settings → Apps &amp; Connectors → Advanced settings → turn on Developer mode → Create → paste the MCP URL, and choose no authentication.</p>
+
+<h2>Example prompts</h2>
+<ul>
+<li>"Check this SVG before I upload it to Cricut: https://…/design.svg"</li>
+<li>"Is this ZIP ready to sell as an Etsy digital download? Check the SVGs inside too: https://…/bundle.zip"</li>
+<li>"What are Etsy's digital file rules? Include sources."</li>
+</ul>
+
+<h2>Honest limits</h2>
+<p>Results are measured from your file against the platforms' published rules, plus some general cutting-file practice that's labelled as such. Cricut doesn't publish exactly how Design Space counts paths, so treat this as a strong preflight, not a guarantee. CutFile Preflight isn't affiliated with Cricut, Silhouette America or Etsy.</p>
+<p><small>Usage is counted anonymously (tool name, result and check id per day). No IPs, links or file contents are stored. <a href="/privacy.html">Privacy</a> · <a href="/stats">Usage stats</a> · Sister tool for print-on-demand artwork: <a href="https://pod-preflight.vercel.app">POD Preflight</a></small></p>
+</body></html>

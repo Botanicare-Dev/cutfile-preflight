@@ -1,0 +1,16 @@
+{
+  "name": "cutfile-preflight",
+  "version": "1.0.1",
+  "description": "Free remote MCP server that checks SVG cut files for Cricut Design Space and Etsy digital download packages.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "stats": "node scripts/stats.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "@vercel/functions": "3.12.1"
+  }
+}
