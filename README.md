@@ -56,4 +56,4 @@ Each MCP request writes one small JSON blob to a private Vercel Blob store (`BLO
 `node scripts/stats.mjs 7` prints a weekly summary.
 
 ## Affiliate slot
-`lib/affiliates.js` holds empty entries for Creative Fabrica and Cricut. Set `AFFILIATE_CREATIVE_FABRICA_URL` or `AFFILIATE_CRICUT_URL` and redeploy to enable `/go/<id>`. Tool output doesn't include links.
+`lib/affiliates.js` holds empty entries for Creative Fabrica (`AFFILIATE_CREATIVE_FABRICA_URL`), Cricut (`AFFILIATE_CRICUT_URL`) and xTool (`AFFILIATE_XTOOL_URL`), plus the sister-tool link to POD Preflight. Set an affiliate env var in Vercel and redeploy to enable `/go/<id>`. Once at least one affiliate link is set, every successful tool result ends with a disclosure line followed by the configured partners' `/go/<id>` links (also in `structuredContent.affiliate_links`). The sister-tool link is never added to results. Clicks are counted as `click:<id>` in `/stats` (`byClick`); HEAD requests are not counted.
