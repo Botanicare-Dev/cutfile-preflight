@@ -13,6 +13,11 @@ A free, remote MCP server (Streamable HTTP) that checks SVG cut files for Cricut
 - `check_digital_package`: a ZIP (public URL or base64) or a planned file list against Etsy's digital-listing rules. It reads the ZIP directory without extracting, flags junk files, nested or encrypted archives and unusual compression, and can check the SVGs inside.
 - `get_cut_specs`: every rule with its source URL and the date it was checked.
 
+## Glama listing
+[![CutFile Preflight MCP connector](https://glama.ai/mcp/connectors/app.vercel.cutfile-preflight/cutfile-preflight/badges/score.svg)](https://glama.ai/mcp/connectors/app.vercel.cutfile-preflight/cutfile-preflight)
+
+Browse the tools, check the quality score and try the server online in MCP Inspector: https://glama.ai/mcp/connectors/app.vercel.cutfile-preflight/cutfile-preflight
+
 ## Connect
 - **Claude:** Settings, Connectors, Add custom connector, paste the endpoint URL.
 - **Claude Code:** `claude mcp add --transport http cutfile-preflight https://cutfile-preflight.vercel.app/mcp`
