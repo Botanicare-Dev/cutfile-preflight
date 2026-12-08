@@ -29,7 +29,7 @@ test("affiliate slots: Creative Fabrica, Cricut, xTool (empty) plus sister link"
     const s = linkSlots();
     assert.equal(s.creative_fabrica.url, ""); assert.equal(s.cricut.url, ""); assert.equal(s.xtool.url, "");
     assert.equal(s.pod_preflight.url, "https://pod-preflight.vercel.app");
-    assert.equal(affiliateBlock(), null);
+    assert.equal(affiliateBlock("get_cut_specs"), null);
   });
 });
 
@@ -77,5 +77,15 @@ test("/go/<id>: sister link redirects, affiliate 404 until set, clicks counted, 
     const s = await readStats(1);
     assert.equal(s.byClick.cricut, 1);
     assert.equal(s.byClick.pod_preflight, 1);
+  });
+});
+
+test("all CutFile tools are cut/file checks, so configured partners show on each, with disclosure", async () => {
+  await withEnv({ ...ALL_EMPTY, AFFILIATE_CREATIVE_FABRICA_URL: "https://www.creativefabrica.com/ref/TEST/" }, async () => {
+    for (const p of PARTNERS) assert.deepEqual(p.tools, ["check_cut_file", "check_digital_package", "get_cut_specs"]);
+    const r = await handleBody(rpc("tools/call", { name: "get_cut_specs", arguments: {} }));
+    assert.deepEqual(r.result.structuredContent.affiliate_links.map((l) => l.id), ["creative_fabrica"]);
+    assert.equal(affiliateBlock("some_future_calculator"), null);
+    assert.equal(affiliateBlock(undefined), null);
   });
 });
